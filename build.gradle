@@ -1,0 +1,20 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' apply false
+}
+
+allprojects {
+	// 产物都放仓库根的 build/ 下，各模组目录里不留东西
+	layout.buildDirectory = new File(rootDir, "build/${project == rootProject ? 'root' : project.name}")
+}
+
+subprojects {
+	tasks.withType(JavaCompile).configureEach {
+		options.encoding = 'UTF-8'
+	}
+
+	// 同样的源码重编得到逐字节相同的 jar
+	tasks.withType(AbstractArchiveTask).configureEach {
+		preserveFileTimestamps = false
+		reproducibleFileOrder = true
+	}
+}

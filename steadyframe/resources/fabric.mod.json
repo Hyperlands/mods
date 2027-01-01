@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "steadyframe",
+  "version": "${version}",
+  "name": "SteadyFrame",
+  "description": "两个客户端修正：Armor Hider 遇到空名字时直接返回 false，不再抛异常；装了 Iris 光影且资源包带法线贴图时，在进世界读条期间提前生成各图集的法线贴图。 / Two client fixes: Armor Hider returns false instead of throwing on an empty name; with Iris shaders and a resource pack that ships normal maps, atlas normal textures are generated during the world-loading screen.",
+  "contact": {
+    "homepage": "https://github.com/Hyperlands/mods",
+    "issues": "https://github.com/Hyperlands/mods/issues"
+  },
+  "license": "GPL-3.0",
+  "environment": "client",
+  "mixins": ["steadyframe.mixins.json"],
+  "depends": { "minecraft": "26.2" }
+}

@@ -1,0 +1,87 @@
+name: build
+
+on:
+  push:
+    branches: ['**']
+    tags: ['*-v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      MOD: ''
+      VERSION: ''
+      MOD_NAME: ''
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check that the tag matches the mod version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          set -euo pipefail
+          mod="${GITHUB_REF_NAME%-v*}"
+          version="${GITHUB_REF_NAME##*-v}"
+          if [ "$mod" = "$GITHUB_REF_NAME" ] || [ -z "$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME is not <mod>-v<version>"
+            exit 1
+          fi
+          if [ ! -f "$mod/gradle.properties" ]; then
+            echo "::error::No mod directory $mod in this repository"
+            exit 1
+          fi
+          want=$(sed -n 's/^version=//p' "$mod/gradle.properties" | tr -d '\r')
+          if [ "$version" != "$want" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $want in $mod/gradle.properties"
+            exit 1
+          fi
+          name=$(sed -n 's/^[[:space:]]*"name": "\(.*\)",$/\1/p' "$mod/resources/fabric.mod.json" | head -n 1)
+          echo "MOD=$mod" >> "$GITHUB_ENV"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "MOD_NAME=${name:-$mod}" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: ./gradlew build --no-daemon
+        shell: bash
+      - name: Stage the release jar
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/release
+          cp "build/$MOD/libs/$MOD-$VERSION.jar" build/release/
+          printf '%s %s\n' "$MOD_NAME" "$VERSION" > build/release/title.txt
+      - uses: actions/upload-artifact@v7
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          name: release
+          path: build/release/
+          if-no-files-found: error
+
+  # 只有这一步能写仓库，它不跑任何构建脚本
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+          path: release
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" release/*.jar
+          --repo "$GITHUB_REPOSITORY" --verify-tag
+          --title "$(cat release/title.txt)" --generate-notes

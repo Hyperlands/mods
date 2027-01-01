@@ -1,0 +1,5 @@
+# 文本文件会原样打进 jar，换行不能随检出环境变，否则同样的源码编出的 jar 不同。
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary

@@ -1,0 +1,35 @@
+plugins { id 'net.fabricmc.fabric-loom' }
+
+// 模组版本写在本目录的 gradle.properties，标签和发布都按它核对
+def module = new Properties()
+file('gradle.properties').withInputStream { module.load(it) }
+version = module.getProperty('version')
+
+base.archivesName = 'steadyframe'
+
+sourceSets {
+	main {
+		java.srcDirs = ['src']
+		resources.srcDirs = ['resources']
+	}
+}
+
+repositories {
+	exclusiveContent {
+		forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+		filter { includeGroup 'maven.modrinth' }
+	}
+}
+
+dependencies {
+	minecraft 'com.mojang:minecraft:26.2'
+	implementation 'net.fabricmc:fabric-loader:0.20.1'
+	// Iris 只在编译时用，玩家自己装。oaD6KQls 是 iris-fabric-1.11.2+mc26.2 在 Modrinth 上的版本 id
+	compileOnly('maven.modrinth:iris:oaD6KQls') { transitive = false }
+}
+
+processResources {
+	inputs.properties version: version
+	filesMatching('fabric.mod.json') { expand version: version }
+	from(rootProject.file('LICENSE'))
+}

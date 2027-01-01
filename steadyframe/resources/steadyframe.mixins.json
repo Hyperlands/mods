@@ -1,0 +1,7 @@
+{
+  "required": false,
+  "package": "steadyframe.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["ArmorHiderMixin", "PbrAtlasMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

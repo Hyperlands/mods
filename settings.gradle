@@ -1,0 +1,11 @@
+pluginManagement {
+	repositories {
+		maven { url = 'https://maven.fabricmc.net/' }
+		gradlePluginPortal()
+	}
+	plugins {
+		id 'net.fabricmc.fabric-loom' version '1.20.2'
+	}
+}
+rootProject.name = 'mods'
+include 'steadyframe'
