@@ -3,7 +3,7 @@
   "id": "steadyframe",
   "version": "${version}",
   "name": "SteadyFrame",
-  "description": "修正两处影响帧数的问题：Armor Hider 与 EMF 同时安装时的多余开销；Iris 光影下第一次看到箱子、潜影盒时的卡顿。 / Fixes extra CPU work when Armor Hider and EMF are used together, and the hitch when Iris shaders first draw a chest or shulker box.",
+  "description": "修正一处影响帧数的问题：Armor Hider 与 EMF 同时安装时的多余开销。 / Fixes extra CPU work when Armor Hider and EMF are used together.",
   "contact": {
     "homepage": "https://github.com/Hyperlands/mods",
     "issues": "https://github.com/Hyperlands/mods/issues"
