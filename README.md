@@ -4,7 +4,7 @@ Small client-side Minecraft mods from Hyperlands. Each mod has its own directory
 
 | Mod | What it does | Minecraft and loader | Download |
 | --- | --- | --- | --- |
-| [SteadyFrame](steadyframe/) | Returns `false` instead of throwing when Armor Hider gets an empty name; generates the Iris PBR atlas textures during the world-loading screen | 26.2, Fabric | [Releases](https://github.com/Hyperlands/mods/releases) |
+| [SteadyFrame](steadyframe/) | Fixes extra CPU work when Armor Hider and Entity Model Features are used together, and the hitch when Iris shaders first draw a chest or shulker box | 26.2, Fabric | [Releases](https://github.com/Hyperlands/mods/releases) |
 
 ## Building
 
@@ -24,7 +24,7 @@ Hyperlands 的小模组合集。一个模组一个目录，各自有版本号和
 
 | 模组 | 做什么 | Minecraft 版本与加载器 | 下载页 |
 | --- | --- | --- | --- |
-| [SteadyFrame](steadyframe/) | Armor Hider 遇到空名字时直接返回 `false`，不再抛异常；Iris 的 PBR 图集贴图在进世界读条期间生成 | 26.2、Fabric | [Releases](https://github.com/Hyperlands/mods/releases) |
+| [SteadyFrame](steadyframe/) | 修正两处影响帧数的问题：Armor Hider 与 Entity Model Features 同时安装时的多余开销；Iris 光影下第一次看到箱子、潜影盒时的卡顿 | 26.2、Fabric | [Releases](https://github.com/Hyperlands/mods/releases) |
 
 ### 构建
 

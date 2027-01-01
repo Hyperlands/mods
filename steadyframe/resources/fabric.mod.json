@@ -3,7 +3,7 @@
   "id": "steadyframe",
   "version": "${version}",
   "name": "SteadyFrame",
-  "description": "两个客户端修正：Armor Hider 遇到空名字时直接返回 false，不再抛异常；装了 Iris 光影且资源包带法线贴图时，在进世界读条期间提前生成各图集的法线贴图。 / Two client fixes: Armor Hider returns false instead of throwing on an empty name; with Iris shaders and a resource pack that ships normal maps, atlas normal textures are generated during the world-loading screen.",
+  "description": "修正两处影响帧数的问题：Armor Hider 与 EMF 同时安装时的多余开销；Iris 光影下第一次看到箱子、潜影盒时的卡顿。 / Fixes extra CPU work when Armor Hider and EMF are used together, and the hitch when Iris shaders first draw a chest or shulker box.",
   "contact": {
     "homepage": "https://github.com/Hyperlands/mods",
     "issues": "https://github.com/Hyperlands/mods/issues"

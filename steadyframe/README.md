@@ -1,11 +1,11 @@
 # SteadyFrame
 
-Client-side mod for Minecraft 26.2 (Fabric). It fixes two stalls and changes nothing you can see.
+A client-side Fabric mod for Minecraft 26.2. It fixes two performance problems and does not change how the game looks.
 
 ## What it fixes
 
-1. Armor Hider with Entity Model Features. EMF asks Armor Hider whether an entity is in combat for every model part. Entities other than players have no name, Armor Hider calls `isEmpty()` on that null name, and the resulting exception is caught by EMF and counted as "no". The mod returns `false` when the name is empty. This only applies to players who have both Armor Hider and Entity Model Features installed, together with a resource pack that ships custom entity models. Reported to Armor Hider: https://github.com/zannagh/armor-hider/issues/412 . This fix is not needed once the author fixes it there.
-2. Iris. With shaders on and a resource pack that ships normal maps, Iris generates the normal and specular textures of an atlas the first time the atlas is drawn, so the first chest or shulker box you see stalls. The mod starts them for every atlas during the world-loading screen.
+1. **Armor Hider with Entity Model Features (EMF).** EMF asks Armor Hider whether an entity is in combat for every model part it draws. Entities that are not players have no name, so Armor Hider throws an exception each time, and EMF catches it and carries on. Nothing looks wrong, but it costs CPU time, and more of it when many mobs are nearby. With this mod, Armor Hider answers "no" when there is no name. You need this only if you have both mods and a resource pack with custom entity models. The problem has been [reported to Armor Hider](https://github.com/zannagh/armor-hider/issues/412); this fix will not be needed once it is fixed there.
+2. **Iris.** With shaders on and a resource pack that includes normal maps, Iris creates the normal and specular textures of an atlas only when that atlas is first drawn, so the game hitches the first time you see a chest or a shulker box. This mod creates them while the world is loading.
 
 ## Installing
 
@@ -28,12 +28,12 @@ Run `./gradlew build` in the repository root. The jar is written to `build/stead
 
 ## 中文
 
-Minecraft 26.2 的 Fabric 客户端模组。修两处卡顿，画面观感不变。
+Minecraft 26.2 的 Fabric 客户端模组，修正两处影响帧数的问题，不改变画面。
 
 ### 修什么
 
-1. Armor Hider 与 Entity Model Features（EMF）同时安装时。EMF 画每个模型零件都要问 Armor Hider「这个实体是不是在战斗」。不是玩家的实体没有名字，Armor Hider 对空名字调 `isEmpty()` 抛异常，EMF 接住后当作「不是」。模组在名字为空时直接返回 `false`。只有同时装了 Armor Hider 和 EMF，并且资源包带自定义生物模型的人用得上。问题已报给 Armor Hider 作者：https://github.com/zannagh/armor-hider/issues/412 ，作者修好后这一项就不需要了。
-2. Iris。开了光影、资源包又带法线贴图时，Iris 在第一次画到某张图集时才生成它的法线和材质贴图，所以第一次看到箱子、潜影盒会卡一下。模组在进世界读条期间把所有图集的都生成好。
+1. **Armor Hider 与 Entity Model Features（EMF）同时安装。** EMF 每画一个模型零件，都会问 Armor Hider 这个实体是不是在战斗。不是玩家的实体没有名字，Armor Hider 每次都会抛出一次异常，再由 EMF 接住。画面没有问题，但要占用处理器时间，附近生物越多占用越多。装上本模组后，没有名字时 Armor Hider 直接回答「不是」。只有同时装了这两个模组，并且资源包带自定义生物模型，才需要这一项。问题已经[报告给 Armor Hider](https://github.com/zannagh/armor-hider/issues/412)，那边修好后就不再需要。
+2. **Iris。** 开着光影，并且资源包带法线贴图时，Iris 要等某张图集第一次被画到，才生成它的法线和材质贴图，所以第一次看到箱子、潜影盒时会卡一下。本模组在进入世界的读条期间提前生成。
 
 ### 安装
 

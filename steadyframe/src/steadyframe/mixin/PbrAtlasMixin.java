@@ -25,7 +25,7 @@ public class PbrAtlasMixin {
             Minecraft.getInstance().getAtlasManager().forEach((name, atlas) -> PBRTextureManager.INSTANCE.getOrLoadHolder(((GlTexture) atlas.getTexture()).glId()));
         } catch (LinkageError | RuntimeException e) { // Iris 换了写法：退回它原来的做法
             Steady.atlases = false;
-            System.out.println("[steadyframe] 图集法线贴图不提前生成：" + e);
+            System.out.println("[steadyframe] Atlas textures are not created in advance, Iris behaves as usual: " + e);
         }
     }
 }

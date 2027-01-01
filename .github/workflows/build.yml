@@ -13,10 +13,6 @@ jobs:
   build:
     runs-on: windows-latest
     timeout-minutes: 45
-    env:
-      MOD: ''
-      VERSION: ''
-      MOD_NAME: ''
     steps:
       - uses: actions/checkout@v7
         with:
